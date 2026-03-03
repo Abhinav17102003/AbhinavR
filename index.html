@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>R. Abhinav — Legal Professional</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --parchment: #ede5d0;
+      --ink: #1a1410;
+      --ink-light: #3d3228;
+      --gold: #b8952a;
+      --gold-light: #d4ae4a;
+      --rust: #8b3a2a;
+      --sage: #4a5c4e;
+      --rule: rgba(184,149,42,0.3);
+      --shadow: rgba(26,20,16,0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NOISE TEXTURE */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.6;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 30%, rgba(184,149,42,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 80% at 20% 80%, rgba(139,58,42,0.06) 0%, transparent 60%),
+        linear-gradient(160deg, var(--cream) 0%, var(--parchment) 100%);
+      z-index: 0;
+    }
+
+    /* Decorative scales of justice watermark */
+    .hero-watermark {
+      position: absolute;
+      right: -60px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 420px;
+      line-height: 1;
+      color: rgba(184,149,42,0.04);
+      font-family: 'Cormorant Garamond', serif;
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 32px 60px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-top-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-top-nav {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .hero-top-nav a {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .hero-top-nav a:hover { color: var(--gold); }
+
+    .hero-center {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 60px 60px 60px 80px;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-eyebrow-line {
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-eyebrow-text {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 400;
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(64px, 10vw, 120px);
+      font-weight: 300;
+      line-height: 0.9;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.4s forwards;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-tagline {
+      max-width: 480px;
+      font-size: 16px;
+      color: var(--ink-light);
+      line-height: 1.8;
+      margin-bottom: 48px;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.6s forwards;
+    }
+
+    .hero-contact-row {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s forwards;
+    }
+
+    .contact-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      color: var(--ink-light);
+    }
+
+    .contact-chip-icon {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--rule);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .hero-bottom {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 32px 60px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      display: block;
+      margin-top: 6px;
+    }
+
+    .scroll-hint {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollAnim 1.5s ease-in-out infinite;
+    }
+
+    @keyframes scrollAnim {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.7); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* ── CONTENT SECTIONS ── */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 60px;
+    }
+
+    section {
+      padding: 100px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    section:last-child { border-bottom: none; }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      align-items: start;
+      gap: 24px;
+      margin-bottom: 64px;
+    }
+
+    .section-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      padding-top: 8px;
+    }
+
+    .section-title-wrap {}
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .section-rule {
+      width: 64px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* ── PROFILE ── */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .profile-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--ink-light);
+      font-style: italic;
+    }
+
+    .profile-text strong {
+      font-style: normal;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .interests-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 8px;
+    }
+
+    .interest-tag {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 24px;
+      background: rgba(184,149,42,0.06);
+      border-left: 2px solid var(--gold);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      font-weight: 500;
+    }
+
+    .interest-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ── EXPERIENCE ── */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 64px;
+      opacity: 0;
+      transform: translateX(-16px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -36px;
+      top: 8px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--cream);
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+
+    .timeline-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .timeline-period {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      background: rgba(184,149,42,0.1);
+      padding: 4px 12px;
+      border-radius: 2px;
+    }
+
+    .timeline-type {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      opacity: 0.6;
+    }
+
+    .timeline-org {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .timeline-desc {
+      font-size: 14px;
+      color: var(--ink-light);
+      line-height: 1.85;
+      max-width: 680px;
+    }
+
+    .timeline-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border: 1px solid rgba(184,149,42,0.35);
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .edu-card {
+      padding: 48px 40px;
+      background: var(--parchment);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .edu-card:hover { transform: translateY(-4px); }
+
+    .edu-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+      transform-origin: left;
+    }
+
+    .edu-card:hover::before { transform: scaleX(1); }
+
+    .edu-year {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .edu-inst {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .edu-degree {
+      font-size: 13px;
+      color: var(--ink-light);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .edu-score {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 300;
+      color: var(--gold);
+    }
+
+    /* ── PUBLICATIONS ── */
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pub-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 0;
+      background: var(--parchment);
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+
+    .pub-item:hover { transform: translateX(4px); }
+
+    .pub-area {
+      padding: 36px 32px;
+      background: rgba(184,149,42,0.1);
+      display: flex;
+      align-items: center;
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      border-right: 1px solid var(--rule);
+    }
+
+    .pub-title {
+      padding: 36px 40px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      line-height: 1.4;
+    }
+
+    /* ── SKILLS ── */
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .skills-col-title {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 32px;
+      font-weight: 500;
+    }
+
+    .skill-item {
+      margin-bottom: 28px;
+    }
+
+    .skill-name-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .skill-name {
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .skill-pct {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      color: var(--gold);
+    }
+
+    .skill-track {
+      height: 2px;
+      background: rgba(184,149,42,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: var(--gold);
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    .lang-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .lang-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .lang-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--ink);
+      width: 100px;
+    }
+
+    .lang-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .lang-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .lang-dot.empty {
+      background: transparent;
+      border: 1px solid var(--rule);
+    }
+
+    /* ── ACTIVITIES ── */
+    .act-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+    }
+
+    .act-card {
+      padding: 48px 40px;
+      background: var(--parchment);
+      position: relative;
+    }
+
+    .act-card-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 80px;
+      font-weight: 300;
+      color: rgba(184,149,42,0.12);
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      line-height: 1;
+    }
+
+    .act-icon {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--rule);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      margin-bottom: 24px;
+      font-size: 16px;
+    }
+
+    .act-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .act-desc {
+      font-size: 13px;
+      color: var(--ink-light);
+      line-height: 1.75;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      padding: 80px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      font-weight: 300;
+      color: var(--cream);
+    }
+
+    .footer-name em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .footer-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: right;
+    }
+
+    .footer-contact a,
+    .footer-contact span {
+      font-size: 13px;
+      color: rgba(245,240,232,0.6);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+
+    .footer-contact a:hover { color: var(--gold); }
+
+    .footer-copy {
+      width: 100%;
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.25);
+      padding-top: 40px;
+      border-top: 1px solid rgba(245,240,232,0.08);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      main { padding: 0 24px; }
+      .hero-top, .hero-bottom, footer { padding: 24px; }
+      .hero-center { padding: 40px 24px; }
+      .profile-grid { grid-template-columns: 1fr; gap: 40px; }
+      .edu-grid { grid-template-columns: 1fr; }
+      .skills-layout { grid-template-columns: 1fr; }
+      .act-grid { grid-template-columns: 1fr; }
+      .pub-item { grid-template-columns: 1fr; }
+      .pub-area { padding: 16px 24px; border-right: none; border-bottom: 1px solid var(--rule); }
+      .hero-top-nav { display: none; }
+      .footer-contact { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-watermark">⚖</div>
+
+  <div class="hero-top">
+    <div class="hero-top-logo">R. Abhinav — Legal Portfolio</div>
+    <nav>
+      <ul class="hero-top-nav">
+        <li><a href="#profile">Profile</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#activities">Activities</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="hero-center">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">Final Year Law Student · SASTRA Deemed University</span>
+    </div>
+    <h1 class="hero-name">R.<br><em>Abhinav</em></h1>
+    <p class="hero-tagline">
+      A dedicated legal professional with a keen interest in Company Law, Corporate &amp; Commercial Laws, and Tax Litigation — passionate about bridging litigation and corporate practice.
+    </p>
+    <div class="hero-contact-row">
+      <div class="contact-chip">
+        <div class="contact-chip-icon">✆</div>
+        <span>+91 97912 56053</span>
+      </div>
+      <div class="contact-chip">
+        <div class="contact-chip-icon">✉</div>
+        <span>mailabhinavr@gmail.com</span>
+      </div>
+      <div class="contact-chip">
+        <div class="contact-chip-icon">⌖</div>
+        <span>Chennai, Tamil Nadu</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">5</span>
+        <span class="stat-label">Internships</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Publications</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">7.51</span>
+        <span class="stat-label">CGPA / 10</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3+</span>
+        <span class="stat-label">Moot Courts</span>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ══════════════════ PROFILE ══════════════════ -->
+  <section id="profile">
+    <div class="section-header reveal">
+      <span class="section-number">01</span>
+      <div class="section-title-wrap">
+        <h2 class="section-title">Profile</h2>
+        <div class="section-rule"></div>
+      </div>
+    </div>
+    <div class="profile-grid">
+      <p class="profile-text reveal">
+        A dedicated and detail-oriented law student in the <strong>final year</strong> at SASTRA Deemed University, with a keen interest in <strong>Company Law</strong>, <strong>Corporate and Commercial Laws</strong>, and <strong>Tax Litigation</strong>. Passionate about exploring both litigation and corporate law, I seek opportunities to enhance my legal acumen by working closely with experienced professionals in the field.
+      </p>
+      <div class="interests-list reveal">
+        <div class="interest-tag"><div class="interest-dot"></div>Company Law &amp; Corporate Governance</div>
+        <div class="interest-tag"><div class="interest-dot"></div>Tax Litigation (Direct &amp; Indirect)</div>
+        <div class="interest-tag"><div class="interest-dot"></div>Constitutional Law</div>
+        <div class="interest-tag"><div class="interest-dot"></div>Arbitration &amp; Dispute Resolution</div>
+        <div class="interest-tag"><div class="interest-dot"></div>Intellectual Property Law</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ EXPERIENCE ══════════════════ -->
+  <section id="experience">
+    <div class="section-header reveal">
+      <span class="section-number">02</span>
+      <div class="section-title-wrap">
+        <h2 class="section-title">Experience</h2>
+        <div class="section-rule"></div>
+      </div>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-period">Jul – Aug 2022</span>
+          <span class="timeline-type">Internship</span>
+        </div>
+        <div class="timeline-org">TSV Associates</div>
+        <p class="timeline-desc">
+          Interned under Mr. T.S. Vijayaraghavan. Observed proceedings of District Courts and the Hon'ble High Court of Madras, learned case filing procedures, and understood various petition types. Assisted in drafting of legal cases.
+        </p>
+        <div class="timeline-tags">
+          <span class="tag">High Court Madras</span>
+          <span class="tag">Case Filing</span>
+          <span class="tag">Drafting</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-period">July 2023</span>
+          <span class="timeline-type">Internship</span>
+        </div>
+        <div class="timeline-org">RSV Associates</div>
+        <p class="timeline-desc">
+          Interned under Mr. V. Raghavachari, Senior Advocate. Prepared case briefs, assisted in legal research, and conducted detailed study of The Tamil Nadu Hindu Religious and Charitable Endowments Act, 1959. Observed High Court of Madras proceedings.
+        </p>
+        <div class="timeline-tags">
+          <span class="tag">Case Briefs</span>
+          <span class="tag">Legal Research</span>
+          <span class="tag">TN Endowments Act</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-period">Jan – Feb 2024</span>
+          <span class="timeline-type">Judicial Internship</span>
+        </div>
+        <div class="timeline-org">Chambers of Hon'ble Justice V. Lakshminarayanan</div>
+        <p class="timeline-desc">
+          Gained valuable insights into judicial processes and courtroom proceedings. Conducted judgement research on matters relating to Transfer of Property Act, Family Laws, and Hindu Religious Endowments &amp; Charitable Act. Developed understanding of law at a high judicial level.
+        </p>
+        <div class="timeline-tags">
+          <span class="tag">Judicial Research</span>
+          <span class="tag">Transfer of Property</span>
+          <span class="tag">Family Law</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-period">Jan 2025</span>
+          <span class="timeline-type">Judicial Internship</span>
+        </div>
+        <div class="timeline-org">Chambers of Hon'ble Justice R. Subramanian</div>
+        <p class="timeline-desc">
+          Conducted case analysis and judgement research on the Surrogacy Regulation Act 2021, Tender Transparency Act 2023, State Level Scrutiny Committee jurisdiction, and Tamil Nadu State &amp; Subordinate Services Rules (TNSS). Observed arguments of leading senior counsels.
+        </p>
+        <div class="timeline-tags">
+          <span class="tag">Surrogacy Act 2021</span>
+          <span class="tag">Tender Transparency</span>
+          <span class="tag">TNSS Rules</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-period">July 2025</span>
+          <span class="timeline-type">Internship</span>
+        </div>
+        <div class="timeline-org">Focus Law (Adv. Suhrith Parthasarathy)</div>
+        <p class="timeline-desc">
+          Legal research and drafting across Constitutional Law, Taxation (Direct &amp; Indirect), Arbitration, and Transfer of Property Law. Researched reassessment under Income Tax Act 1961 (Finance Act 2021), CBDT high-pitched assessments, Letter Patent Appeals in criminal cases, compensation under LARR Act 2013, and enforceability of foreign arbitral awards (Sec. 48). Drafted a writ petition and rejoinder. Attended High Court, NCLAT, and NGT proceedings.
+        </p>
+        <div class="timeline-tags">
+          <span class="tag">Income Tax Act</span>
+          <span class="tag">Arbitration</span>
+          <span class="tag">LARR Act</span>
+          <span class="tag">Writ Petition</span>
+          <span class="tag">NCLAT</span>
+          <span class="tag">NGT</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════ EDUCATION ══════════════════ -->
+  <section id="education">
+    <div class="section-header reveal">
+      <span class="section-number">03</span>
+      <div class="section-title-wrap">
+        <h2 class="section-title">Education</h2>
+        <div class="section-rule"></div>
+      </div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-year">2021</div>
+        <div class="edu-inst">Apex Pon Vidyashram</div>
+        <div class="edu-degree">CBSE Class XII</div>
+        <div class="edu-score">456 <span style="font-size:16px;color:var(--ink-light)">/500</span></div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-year">Current</div>
+        <div class="edu-inst">SASTRA Deemed University, Thanjavur</div>
+        <div class="edu-degree">B.Com LLB. (Hons.) — Final Year</div>
+        <div class="edu-score">7.51 <span style="font-size:16px;color:var(--ink-light)">/10 CGPA</span></div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-year">Certification</div>
+        <div class="edu-inst">Institute of Company Secretaries of India</div>
+        <div class="edu-degree">CSEET (Company Secretary Executive Entrance Test)</div>
+        <div class="edu-score">129 <span style="font-size:16px;color:var(--ink-light)">/200</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ PUBLICATIONS ══════════════════ -->
+  <section id="publications">
+    <div class="section-header reveal">
+      <span class="section-number">04</span>
+      <div class="section-title-wrap">
+        <h2 class="section-title">Publications</h2>
+        <div class="section-rule"></div>
+      </div>
+    </div>
+    <div class="pub-list">
+      <div class="pub-item reveal">
+        <div class="pub-area">Company Law</div>
+        <div class="pub-title">Shareholder Activism in India</div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-area">IP Law</div>
+        <div class="pub-title">Evolving Landscape of Arbitrability of IP Disputes in India</div>
+      </div>
+      <div class="pub-item reveal">
+        <div class="pub-area">Cyber Law</div>
+        <div class="pub-title">AI Driven Cyber Espionage: Rethinking State Responsibility</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ SKILLS ══════════════════ -->
+  <section id="skills">
+    <div class="section-header reveal">
+      <span class="section-number">05</span>
+      <div class="section-title-wrap">
+        <h2 class="section-title">Skills &amp; Languages</h2>
+        <div class="section-rule"></div>
+      </div>
+    </div>
+    <div class="skills-layout">
+      <div>
+        <div class="skills-col-title">Core Competencies</div>
+        <div class="skill-item reveal">
+          <div class="skill-name-row">
+            <span class="skill-name">Legal Research &amp; Analysis</span>
+            <span class="skill-pct">90%</span>
+          </div>
+          <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill-item reveal">
+          <div class="skill-name-row">
+            <span class="skill-name">Drafting</span>
+            <span class="skill-pct">85%</span>
+          </div>
+          <div class="skill-track"><div class="skill-fill" data-width="85"></div></div>
+        </div>
+        <div class="skill-item reveal">
+          <div class="skill-name-row">
+            <span class="skill-name">Communication Skills</span>
+            <span class="skill-pct">88%</span>
+          </div>
+          <div class="skill-track"><div class="skill-fill" data-width="88"></div></div>
+        </div>
+        <div class="skill-item reveal">
+          <div class="skill-name-row">
+            <span class="skill-name">Time Management</span>
+            <span class="skill-pct">82%</span>
+          </div>
+          <div class="skill-track"><div class="skill-fill" data-width="82"></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="skills-col-title">Languages</div>
+        <div class="lang-list reveal">
+          <div class="lang-item">
+            <span class="lang-name">English</span>
+            <div class="lang-dots">
+              <div class="lang-dot"></div>
+              <div class="lang-dot"></div>
+              <div class="lang-dot"></div>
+              <div class="lang-dot"></div>
+              <div class="lang-dot"></div>
+            </div>
+          </div>
+          <div class="lang-item">
+            <span class="lang-name">Tamil</span>
+            <div class="lang-dots">
+              <div class="lang-dot"></div>
+              <div class="lang-dot"></div>
+              <div class="lang-dot"></div>
+              <div class="lang-dot"></div>
+              <div class="lang-dot empty"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ ACTIVITIES ══════════════════ -->
+  <section id="activities">
+    <div class="section-header reveal">
+      <span class="section-number">06</span>
+      <div class="section-title-wrap">
+        <h2 class="section-title">Activities</h2>
+        <div class="section-rule"></div>
+      </div>
+    </div>
+    <div class="act-grid">
+      <div class="act-card reveal">
+        <div class="act-card-num">01</div>
+        <div class="act-icon">⚖</div>
+        <div class="act-title">Moot Court Competitions</div>
+        <p class="act-desc">Participated in 3 Moot Court competitions held by different Law Colleges, developing oral advocacy and legal argumentation skills.</p>
+      </div>
+      <div class="act-card reveal">
+        <div class="act-card-num">02</div>
+        <div class="act-icon">⚐</div>
+        <div class="act-title">Legal Aid Camp — Ravusapatti</div>
+        <p class="act-desc">Provided legal aid to remote communities by helping residents register on the E-Ashram portal, linking Aadhaar and PAN cards, and collecting grievances for the District Judge at SASTRA's Legal Aid Camp.</p>
+      </div>
+      <div class="act-card reveal">
+        <div class="act-card-num">03</div>
+        <div class="act-icon">✦</div>
+        <div class="act-title">Nani Palkhivala Tax Moot Court</div>
+        <p class="act-desc">Member of the Judges Hospitality Committee for the 19th and 20th Nani Palkhivala Memorial National Tax Moot Court Competition (2024 &amp; 2025).</p>
+      </div>
+      <div class="act-card reveal">
+        <div class="act-card-num">04</div>
+        <div class="act-icon">◈</div>
+        <div class="act-title">Head — Marketing &amp; Corporate Relations</div>
+        <p class="act-desc">Head of the Kuruksastra Marketing and Corporate Relations Club at SASTRA University, overseeing outreach, partnerships, and club operations.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer>
+  <div class="footer-name">R. <em>Abhinav</em></div>
+  <div class="footer-contact">
+    <a href="tel:+919791256053">+91 97912 56053</a>
+    <a href="mailto:mailabhinavr@gmail.com">mailabhinavr@gmail.com</a>
+    <span>Nanganallur, Chennai — 600 061</span>
+  </div>
+  <div class="footer-copy">© 2025 R. Abhinav · Legal Portfolio</div>
+</footer>
+
+<script>
+  // ── Intersection Observer: reveal + skill bars ──
+  const revealEls = document.querySelectorAll('.reveal, .timeline-item');
+  const skillFills = document.querySelectorAll('.skill-fill');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Animate skill bars
+        const fills = entry.target.querySelectorAll ? entry.target.querySelectorAll('.skill-fill') : [];
+        fills.forEach(f => f.style.width = f.dataset.width + '%');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  revealEls.forEach(el => observer.observe(el));
+
+  // Separately observe skill section
+  document.querySelectorAll('.skill-item').forEach(item => {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const fill = e.target.querySelector('.skill-fill');
+          if (fill) fill.style.width = fill.dataset.width + '%';
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    io.observe(item);
+  });
+
+  // ── Active nav highlight on scroll ──
+  const sections = document.querySelectorAll('section[id], header');
+  const navLinks = document.querySelectorAll('.hero-top-nav a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current
+        ? 'var(--gold)' : '';
+    });
+  }, { passive: true });
+</script>
+</body>
+</html>
